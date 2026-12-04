@@ -16,7 +16,7 @@ jobs:
       ANDROID_VERSION_CODE: ${{ github.run_number }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Use a stable debug signing key (so updates don't wipe app data)
         run: |
