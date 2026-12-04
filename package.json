@@ -1,0 +1,25 @@
+{
+  "name": "kod-asistani",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sesli, çok dilli, geniş kütüphaneli kod yazma ve kod denetleme asistanı — Android APK (Capacitor) olarak paketlenir.",
+  "scripts": {
+    "cap:add": "cap add android",
+    "cap:sync": "cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  },
+  "keywords": ["ai", "code", "review", "unity", "python", "pwa", "turkce", "android", "apk"],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

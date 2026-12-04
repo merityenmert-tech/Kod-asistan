@@ -1,0 +1,35 @@
+{
+  "name": "Kod Asistanı — sesli kod yaz ve denetle",
+  "short_name": "Kod Asistanı",
+  "description": "Sesli, çok dilli; Python, Unity ve birçok teknoloji için kod yazan ve kodu denetleyen yapay zekâ asistanı.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#080c17",
+  "theme_color": "#0b1020",
+  "lang": "tr",
+  "dir": "ltr",
+  "categories": ["developer", "productivity", "education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Kod yaz",
+      "short_name": "Kod yaz",
+      "url": "./?mode=code",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Kod denetle",
+      "short_name": "Denetle",
+      "url": "./?mode=review",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

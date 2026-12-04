@@ -1,0 +1,17 @@
+{
+  "name": "kod-asistani",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sesli, çok dilli, geniş kütüphaneli kod yazma ve kod denetleme asistanı (telefon uyumlu PWA).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "https": "HTTPS=1 node server.js",
+    "check": "node --check app.js && node --check library.js && node --check server.js"
+  },
+  "keywords": ["ai", "code", "review", "unity", "python", "pwa", "turkce"],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

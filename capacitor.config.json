@@ -1,0 +1,12 @@
+{
+  "appId": "tr.meritgen.kodasistani",
+  "appName": "Kod Asistanı",
+  "webDir": "www",
+  "backgroundColor": "#0b1020",
+  "android": {
+    "allowMixedContent": true
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
