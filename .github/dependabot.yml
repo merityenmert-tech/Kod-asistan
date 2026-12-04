@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # npm bağımlılıkları (Capacitor vb.) için otomatik güncelleme PR'ları
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  # GitHub Actions workflow'larındaki action sürümleri için otomatik güncelleme
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
