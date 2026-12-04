@@ -13,9 +13,15 @@ jobs:
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      ANDROID_VERSION_CODE: ${{ github.run_number }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Use a stable debug signing key (so updates don't wipe app data)
+        run: |
+          mkdir -p ~/.android
+          cp android-debug.keystore ~/.android/debug.keystore
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -39,6 +45,9 @@ jobs:
 
       - name: Sync web assets into Android project
         run: npx cap sync android
+
+      - name: Bump version code (so Play Store / updates recognize new builds)
+        run: node scripts/bump-version-code.js android/app/build.gradle
 
       - name: Grant execute permission to gradlew
         run: chmod +x android/gradlew

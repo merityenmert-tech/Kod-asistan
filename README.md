@@ -13,6 +13,8 @@ Derleme bitince: GitHub reposunda **Actions** sekmesi → ilgili çalıştırma 
 
 Elle tetiklemek için: Actions → "Android APK build" → **Run workflow**.
 
+**Güncelleme (üzerine kurulum):** CI, her derlemede aynı sabit debug imzalama anahtarını (`android-debug.keystore`, repoda) kullanır. Bu sayede yeni bir debug APK indirip üzerine kurduğunda Android bunu "güncelleme" sayar; eski ayarların ve verilerin **silinmez**. Tek istisna: Eğer daha önce (bu düzeltmeden önceki bir derlemeyi) kurduysan, o sürüm farklı/rastgele bir anahtarla imzalanmıştı — bu yeni sürümü kurarken Android "İmza uyuşmuyor" diyip kurulumu reddedebilir; o durumda **bir kereliğine** eski uygulamayı kaldırıp yeni APK'yı kur, ondan sonraki tüm güncellemeler üzerine kurulacak.
+
 ### 2) Kendi bilgisayarında
 
 ```bash
