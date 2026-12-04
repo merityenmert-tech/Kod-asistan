@@ -24,7 +24,27 @@ npx cap open android      # Android Studio'da açar
 ```
 
 Android Studio üzerinden **Build > Build Bundle(s) / APK(s) > Build APK(s)** diyerek de üretebilirsin.
-Play Store'a yüklemek için `release` (imzalı) APK/AAB gerekir — bunun için bir keystore oluşturup `android/app/build.gradle` içinde imzalama bilgilerini tanımlaman gerekir.
+
+### 3) İmzalı (release) APK / AAB — Play Store için
+
+Senin için bir release keystore üretildi ve ayrıca sohbette dosya olarak gönderildi (`kod-asistani-release.keystore`). **Bu dosyayı ve şifreleri güvenli bir yere yedekle — kaybedersen Play Store'da uygulamayı bir daha güncelleyemezsin.**
+
+GitHub Actions'ın imzalı derleme yapabilmesi için repo ayarlarına şu 4 **secret**'ı eklemen gerekiyor (**Settings → Secrets and variables → Actions → New repository secret**):
+
+| Secret adı | Değer |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | keystore dosyasının base64 hali (aşağıda) |
+| `ANDROID_KEYSTORE_PASSWORD` | sohbette verilen şifre |
+| `ANDROID_KEY_ALIAS` | `kodasistani` |
+| `ANDROID_KEY_PASSWORD` | sohbette verilen şifre (store şifresiyle aynı) |
+
+`ANDROID_KEYSTORE_BASE64` değerini kendi bilgisayarında şu komutla üretebilirsin:
+
+```bash
+base64 -w0 kod-asistani-release.keystore   # macOS'ta: base64 -i kod-asistani-release.keystore
+```
+
+Bu 4 secret eklendikten sonra her workflow çalıştırmasında imzalı `app-release.apk` ve Play Store'a yüklenecek `app-release.aab` otomatik üretilip Actions → Artifacts altında `kod-asistani-release-apk` / `kod-asistani-release-aab` olarak görünür. Secret'lar eklenmeden önce workflow sadece imzasız debug APK üretir, hata vermez.
 
 ## Notlar
 
